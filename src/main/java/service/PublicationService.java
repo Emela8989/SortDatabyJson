@@ -9,13 +9,11 @@ import model.publication.Publication;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import xml.XmlWriter;
 
 import java.util.*;
 import java.util.stream.Collectors;
 
-import static xml.XmlAuthor.saveToXml;
-import static xml.XmlPublication.saveToXml;
-import static xml.XmlCategory.saveToXml;
 
 
 public class PublicationService {
@@ -41,22 +39,28 @@ public class PublicationService {
             throw new RuntimeException(e);
         }
         
-        saveToXml(result, fileAbs);
+        XmlWriter<ListPublication> writer = new XmlWriter<ListPublication>();
+        writer.saveToXml(result, fileAbs);
     }
 
     //метод для поиска статей, время чтения которых больше среднего
     public static void sortByTime(List<Publication> array){
-        int sum = array.stream()
+        double middle_sum = array.stream()
                 .mapToInt(Publication::getTime)
-                .sum();
+                .average()
+                .orElse(0.0);
+                    
+        int res = Double.compare(middle_sum, 0.0);
         
-        int middle_sum = sum/array.size();
-        
+        if (res <= 0){
+            logger.error("Ошибка при поиске среднего значения суммы просмотров.");
+            return;
+        }
         ListPublication result = new ListPublication();
         
         try {
             List<Publication> data = array.stream()
-                    .filter(p -> p.getTime() > middle_sum)
+                    .filter(p -> p.getTime() < middle_sum)
                     .toList();
             
             result.setPublications(data);
@@ -65,8 +69,9 @@ public class PublicationService {
             logger.error("Ошибка при сортировке по времени просмотра: ", e);
             throw new RuntimeException(e);
         }
-        
-        saveToXml(result, fileTime);
+
+        XmlWriter<ListPublication> writer = new XmlWriter<ListPublication>();
+        writer.saveToXml(result, fileTime);
     }
 
     //метод поиска всех уникальных категорий
@@ -86,7 +91,8 @@ public class PublicationService {
             throw new RuntimeException(e);
         }
 
-        saveToXml(result, fileCategories);
+        XmlWriter<ListCategory> writer = new XmlWriter<ListCategory>();
+        writer.saveToXml(result, fileCategories);
     }
 
     //метод поиска всех уникальных категорий
@@ -125,7 +131,8 @@ public class PublicationService {
             logger.error("Ошибка поиска авторов: ", e);
             throw new RuntimeException(e);
         }
-        
-        saveToXml(result, fileAuthors);
+
+        XmlWriter<ListAuthor> writer = new XmlWriter<ListAuthor>();
+        writer.saveToXml(result, fileAuthors);
     }
 }
