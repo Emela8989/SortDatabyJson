@@ -1,0 +1,19 @@
+
+ [2026-12-10 16:47:17] [ERROR] Ошибка при чтении JSON файла.
+java.io.FileNotFoundException: publications.json (Не удается найти указанный файл)
+	at java.base/java.io.FileInputStream.open0(Native Method)
+	at java.base/java.io.FileInputStream.open(FileInputStream.java:216)
+	at java.base/java.io.FileInputStream.<init>(FileInputStream.java:157)
+	at java.base/java.io.FileInputStream.<init>(FileInputStream.java:111)
+	at java.base/java.io.FileReader.<init>(FileReader.java:60)
+	at service.GsonService.readFile(GsonService.java:41)
+	at org.example.Main.main(Main.java:22)
+
+ [2026-12-10 16:50:25] [ERROR] Ошибка при чтении JSON файла.
+java.io.FileNotFoundException: publications.json (Не удается найти указанный файл)
+	at java.base/java.io.FileInputStream.open0(Native Method)
+	at java.base/java.io.FileInputStream.open(FileInputStream.java:216)
+	at java.base/java.io.FileInputStream.<init>(FileInputStream.java:157)
+	at java.base/java.io.FileReader.<init>(FileReader.java:75)
+	at service.GsonService.readFile(GsonService.java:44)
+	at org.example.Main.main(Main.java:22)
